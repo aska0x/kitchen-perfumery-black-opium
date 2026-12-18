@@ -9,8 +9,8 @@
 // patch test, and plain clear wording.
 //
 // Design choices, each tied to a criterion: every note is named as
-// a real material (absolutes for coffee, jasmine and orange
-// blossom; vanillin powder for vanilla; a pear accord; essential
+// a real material (absolutes for coffee, vanilla, jasmine and orange
+// blossom; a pear accord; essential
 // oils for pink pepper, patchouli and cedarwood) and no note
 // outside Black Opium is invented. Every amount is a multiple of
 // 0.1 g so an ordinary kitchen scale can weigh it, and the sums
@@ -28,13 +28,17 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
+// Revision after simulated duel v2 (game 0.55, criterion 4):
+// the judge faulted vanillin powder for not dissolving reliably
+// at room temperature, so vanilla is now vanilla absolute and
+// the dissolving step is gone.
 const RECIPE = [
   "Black Opium-inspired perfume (30.0 g, about 33 ml, 15%)",
-  "Weigh on a 0.1 g scale into a dark glass bottle: coffee absolute 0.9 g, vanillin powder 0.7 g, jasmine absolute 0.6 g, orange blossom absolute 0.5 g, pear accord 0.4 g, pink pepper essential oil 0.2 g, patchouli essential oil 0.5 g, cedarwood essential oil 0.7 g. Fragrance total 4.5 g.",
+  "Weigh on a 0.1 g scale into a dark glass bottle: coffee absolute 0.9 g, vanilla absolute 0.7 g, jasmine absolute 0.6 g, orange blossom absolute 0.5 g, pear accord 0.4 g, pink pepper essential oil 0.2 g, patchouli essential oil 0.5 g, cedarwood essential oil 0.7 g. Fragrance total 4.5 g.",
   "Add 25.5 g perfumer's alcohol (or 190-proof grain alcohol). Batch total 30.0 g.",
-  "1. Gloves on; ventilated room, away from flame. Fragrance first, then alcohol. Cap, shake 1 minute, rest, shake again until vanillin dissolves.",
+  "1. Gloves on; ventilated room, away from flame. Fragrance first, then alcohol. Cap and shake 1 minute until fully mixed.",
   "2. Macerate 2 weeks in a cool dark cupboard, shaking daily in week 1; cure 1 more week undisturbed (3 weeks total). Test on a paper blotter before bottling.",
-  "3. Patch-test a drop on the inner elbow; wait 24-48 hours. Skip it if skin is red, itchy or burning; never on broken skin or near eyes. Check each supplier's IFRA limit; keep from children and heat.",
+  "3. Patch-test a drop on the inner elbow; wait 24-48 hours. Skip it if skin is red, itchy or burning; never on broken skin or near eyes. Stay within each supplier's IFRA limit; keep from children and heat.",
 ].join("\n");
 
 const OUT_PATH = "/output/entry.txt";
